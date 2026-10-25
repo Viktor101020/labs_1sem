@@ -152,7 +152,8 @@ internal class Program
 
         if (filbuff.Length>0 && FilterByCategory(filbuff, "Server").Length>0)
         {
-            return "КРИТИЧЕСКАЯ ОШИБКА: сервер остановлен";
+            string buf = Search(filbuff, "Сервер остановлен")[0].Message;
+            return $"КРИТИЧЕСКАЯ ОШИБКА ({buf.Substring(buf.IndexOf(":")+2)}): сервер остановлен";
         }
         if (filbuff.Length > 0)
         {
@@ -160,16 +161,6 @@ internal class Program
         }
         return "Сервер работает штатно";
     }
-
-    //______________________________
-    //public static void text(LogEntry[] logs) 
-    //{
-    //    for (int i = 0;i < logs.Length; i++)
-    //    {
-    //        Console.WriteLine(logs[i].Message);
-    //    }
-    //}
-    //______________________________
 
     public static void Main()
     {
