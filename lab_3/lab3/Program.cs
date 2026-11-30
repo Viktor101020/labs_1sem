@@ -55,7 +55,7 @@ internal class Program
     public static void Main()
     {
         string baffer;
-        string[] lines = File.ReadAllLines(@"event_server.log");
+        string[] lines = File.ReadAllLines("event_server.log");
         Ivent seriv = new Ivent();
         bool F=false;
         int baf;
@@ -74,35 +74,35 @@ internal class Program
                 F = false;
                 //Console.WriteLine("F = 0");
             }
-            else if (GetLevel(line)== "Warning" & F)
+            else if (GetLevel(line)== "Warning" && F)
             {
                 seriv.ivwarning++;
                 
             }
-            else if (GetLevel(line) == "Error" & F)
+            else if (GetLevel(line) == "Error" && F)
             {
                 seriv.iverror++;
                 
             }
 
-            else if (GetCategory(line) == "Loot" & GetText(line).Contains("получили ивентовый предмет:") & F)
+            else if (GetCategory(line) == "Loot" && GetText(line).Contains("получили ивентовый предмет:") & F)
             {
                 baffer = GetText(line);
                 seriv.ivloot = baffer.Substring(baffer.IndexOf(':')+2);
             }
-            else if (GetCategory(line) == "Reward" & GetText(line).Contains("объявлены победителями события") & F)
+            else if (GetCategory(line) == "Reward" && GetText(line).Contains("объявлены победителями события") & F)
             {
                 baffer = GetText(line);
                 seriv.ivviner = baffer.Substring(0, baffer.IndexOf(' ', baffer.IndexOf(' ') + 1));
             }
-            else if (GetCategory(line) == "Reward" & GetText(line).Contains("утешительную награду:") & F)
+            else if (GetCategory(line) == "Reward" && GetText(line).Contains("утешительную награду:") & F)
             {
                 baffer = GetText(line);
                 baf = baffer.IndexOf(' ', baffer.IndexOf(' ', baffer.IndexOf(':')+2)+1);
                 seriv.ivloot2 = baffer.Substring(baffer.IndexOf(':')+2 ,baf  - baffer.IndexOf(':')-2);
                 seriv.ivvin2= baffer.Substring(0, baffer.IndexOf(' ', baffer.IndexOf(' ')+ 1));
             }
-            else if (GetCategory(line) == "Reward" & GetText(line).Contains("получили") & GetText(line).Contains("очков события") & F)
+            else if (GetCategory(line) == "Reward" && GetText(line).Contains("получили") & GetText(line).Contains("очков события") & F)
             {
                 baffer = GetText(line);
                 baf = baffer.IndexOf("получили") + 9;
